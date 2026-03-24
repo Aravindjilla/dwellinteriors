@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ========================================
+   DWELL INTERIORS — Luxury Classic Epic
+   ======================================== */
 
+/* ---------- Design Tokens (Dark - Default) ---------- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-primary: #D4AF37;
+  --color-primary-dark: #B8960F;
+  --color-primary-light: #E8C84A;
+  --color-background: #121212;
+  --color-surface: #1E1E1E;
+  --color-surface-light: #2A2A2A;
+  --color-parchment: #F5F5DC;
+  --color-parchment-dim: #C8C8A9;
+  --color-emerald-accent: #2E8B57;
+  --color-burgundy-accent: #6B1C2A;
+  --color-foreground: #F5F5DC;
+
+  /* Typography */
+  --font-serif: "Playfair Display", "Cinzel", serif;
+  --font-sans: "Inter", "Roboto", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Light Theme Override ---------- */
+:root[data-theme="light"] {
+  --color-background: #FAFAF5;
+  --color-surface: #F0EDE5;
+  --color-surface-light: #E8E4DA;
+  --color-parchment: #1A1A1A;
+  --color-parchment-dim: #4A4A4A;
+  --color-foreground: #1A1A1A;
+  --color-primary: #B8960F;
+  --color-primary-dark: #9A7E0C;
+  --color-primary-light: #D4AF37;
+}
+
+/* ---------- Base Styles ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+/* ---------- Glassmorphism Utility ---------- */
+.glass {
+  background: rgba(30, 30, 30, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+:root[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(184, 150, 15, 0.15);
+}
+
+/* ---------- Gold Gradient Text ---------- */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #D4AF37, #E8C84A, #D4AF37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .text-gold-gradient {
+  background: linear-gradient(135deg, #9A7E0C, #B8960F, #9A7E0C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Marble Texture Overlay ---------- */
+.marble-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(107, 28, 42, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(46, 139, 87, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-theme="light"] .marble-overlay::before {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(184, 150, 15, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(184, 150, 15, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(46, 139, 87, 0.03) 0%, transparent 50%);
+}
+
+/* ---------- Gold Border Glow ---------- */
+.gold-border-glow {
+  position: relative;
+}
+
+.gold-border-glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), transparent, rgba(212, 175, 55, 0.2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- Section Divider ---------- */
+.section-divider {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  margin: 0 auto;
+}
+
+:root[data-theme="light"] .section-divider {
+  background: linear-gradient(90deg, transparent, #B8960F, transparent);
+}
+
+/* ---------- AOS overrides for smooth feel ---------- */
+[data-aos] {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+/* ---------- Theme Transition ---------- */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+/* Override for elements that need their own transitions */
+[data-aos], .group, motion, button {
+  transition-property: all;
 }
